@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OpenBoard - Premium Whiteboard</title>
+  <link rel="stylesheet" href="bord.css">
+</head>
+<body>
+  <div id="welcomeScreen" class="welcome-screen">
+    <div class="welcome-content">
+      <div class="welcome-icon">🎨</div>
+      <h1>Welcome to OpenBoard</h1>
+      <p>Your premium digital whiteboard experience</p>
+      <div class="welcome-features">
+        <div class="feature-item">✨ Modern Glassmorphism UI</div>
+        <div class="feature-item">🖊️ Advanced Drawing Tools</div>
+        <div class="feature-item">📐 Shape Drawing</div>
+        <div class="feature-item">⌨️ Keyboard Shortcuts</div>
+      </div>
+      <button id="startBtn" class="start-btn">Get Started</button>
+      <div class="shortcuts-hint">
+        <p>💡 Tip: Use Ctrl+Z for undo, Ctrl+S to save, Ctrl+Y for redo</p>
+      </div>
+    </div>
+  </div>
+  <div id="app" class="app hidden">
+    <header class="header">
+      <div class="header-left">
+        <h1 class="logo">🎨 OpenBoard</h1>
+        <div class="theme-toggle-container">
+          <button id="themeToggle" class="theme-toggle" title="Toggle Dark/Light Mode">
+            <span class="theme-icon">🌙</span>
+          </button>
+        </div>
+      </div>
+      <div class="header-right">
+        <button id="gridToggle" class="header-btn" title="Toggle Grid Background">
+          <span>⊞</span> Grid
+        </button>
+        <button id="soundToggle" class="header-btn" title="Toggle Sound Effects">
+          <span>🔊</span> Sound
+        </button>
+        <button id="downloadBtn" class="header-btn download-btn" title="Download Canvas (Ctrl+S)">
+          <span>💾</span> Download
+        </button>
+      </div>
+    </header>
+
+    <!-- Toolbar -->
+    <div class="toolbar">
+      <!-- Drawing Tools -->
+      <div class="toolbar-section">
+        <div class="tool-group">
+          <button class="tool-btn active" data-tool="pen" title="Pen Tool (P)">
+            <span>✏️</span>
+            <span class="tool-label">Pen</span>
+          </button>
+          <button class="tool-btn" data-tool="eraser" title="Eraser Tool (E)">
+            <span>🧹</span>
+            <span class="tool-label">Eraser</span>
+          </button>
+        </div>
+
+        <!-- Shape Tools -->
+        <div class="tool-group">
+          <button class="tool-btn" data-tool="rectangle" title="Rectangle (R)">
+            <span>▭</span>
+            <span class="tool-label">Rectangle</span>
+          </button>
+          <button class="tool-btn" data-tool="circle" title="Circle (C)">
+            <span>○</span>
+            <span class="tool-label">Circle</span>
+          </button>
+          <button class="tool-btn" data-tool="line" title="Line (L)">
+            <span>─</span>
+            <span class="tool-label">Line</span>
+          </button>
+          <button class="tool-btn" data-tool="arrow" title="Arrow (A)">
+            <span>→</span>
+            <span class="tool-label">Arrow</span>
+          </button>
+        </div>
+
+        <!-- Text Tool -->
+        <div class="tool-group">
+          <button class="tool-btn" data-tool="text" title="Text Tool (T)">
+            <span>📝</span>
+            <span class="tool-label">Text</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Color and Size Controls -->
+      <div class="toolbar-section">
+        <div class="control-group">
+          <label class="control-label">Color</label>
+          <div class="color-picker-container">
+            <input type="color" id="colorPicker" value="#000000" title="Color Picker">
+            <input type="text" id="colorInput" value="#000000" placeholder="#000000" title="Hex Color">
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label class="control-label">Brush Size</label>
+          <div class="brush-size-container">
+            <input type="range" id="brushSize" min="1" max="50" value="5" title="Brush Size">
+            <span id="brushSizeValue">5px</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="toolbar-section">
+        <div class="tool-group">
+          <button id="undoBtn" class="tool-btn action-btn" title="Undo (Ctrl+Z)">
+            <span>↶</span>
+            <span class="tool-label">Undo</span>
+          </button>
+          <button id="redoBtn" class="tool-btn action-btn" title="Redo (Ctrl+Y)">
+            <span>↷</span>
+            <span class="tool-label">Redo</span>
+          </button>
+          <button id="clearBtn" class="tool-btn action-btn clear-btn" title="Clear Canvas">
+            <span>🗑️</span>
+            <span class="tool-label">Clear</span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="canvas-container">
+      <canvas id="canvas"></canvas>
+      <div id="gridOverlay" class="grid-overlay hidden"></div>
+    </div>
+    <div id="textInputContainer" class="text-input-container hidden">
+      <input type="text" id="textInput" placeholder="Type your text here..." autocomplete="off">
+      <div class="text-input-actions">
+        <button id="textConfirmBtn" class="text-btn">✓ Add</button>
+        <button id="textCancelBtn" class="text-btn">✗ Cancel</button>
+      </div>
+    </div>
+  </div>
+  <footer class="footer">
+    <p>Made with ❤️ by OpenBoard | Premium Whiteboard Experience</p>
+    <p class="footer-shortcuts">Press <kbd>?</kbd> for keyboard shortcuts</p>
+  </footer>
+  <div id="shortcutsModal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>⌨️ Keyboard Shortcuts</h2>
+        <button id="closeShortcuts" class="close-btn">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="shortcut-item">
+          <kbd>Ctrl</kbd> + <kbd>Z</kbd> <span>Undo</span>
+        </div>
+        <div class="shortcut-item">
+          <kbd>Ctrl</kbd> + <kbd>Y</kbd> <span>Redo</span>
+        </div>
+        <div class="shortcut-item">
+          <kbd>Ctrl</kbd> + <kbd>S</kbd> <span>Download Canvas</span>
+        </div>
+        <div class="shortcut-item">
+          <kbd>P</kbd> <span>Pen Tool</span>
+        </div>
+        <div class="shortcut-item">
+          <kbd>E</kbd> <span>Eraser Tool</span>
+        </div>
+        <div class="shortcut-item">
+          <kbd>R</kbd> <span>Rectangle</span>
+        </div>
+        <div class="shortcut-item">
+          <kbd>C</kbd> <span>Circle</span>
+        </div>
+        <div class="shortcut-item">
+          <kbd>L</kbd> <span>Line</span>
+        </div>
+        <div class="shortcut-item">
+          <kbd>A</kbd> <span>Arrow</span>
+        </div>
+        <div class="shortcut-item">
+          <kbd>T</kbd> <span>Text Tool</span>
+        </div>
+        <div class="shortcut-item">
+          <kbd>?</kbd> <span>Show Shortcuts</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="board.js"></script>
+</body>
+</html>
